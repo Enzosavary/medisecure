@@ -42,6 +42,5 @@ app/                 secure application (Flask)
 insecure_baseline/   deliberately vulnerable version (demo only, localhost)
 tests/               security test cases (secure) + same attacks on baseline
 scripts/             gen_cert.sh, log_triage.sh, insider_demo.py
-docs/                report (.docx/.pdf), screenshots, tool outputs, diagram
 ```
 `instance/` (DB + keys) and `logs/` are created at first start and must never be committed.
