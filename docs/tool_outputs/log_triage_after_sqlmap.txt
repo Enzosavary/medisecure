@@ -1,0 +1,22 @@
+=== MediSecure security log triage - 2026-11-09T12:37:49Z ===
+Log file: logs/security.log
+
+Failed logins          : 245
+Accounts locked        : 1
+Logins while locked    : 238
+IP rate-limited        : 0
+Access denied (authz)  : 0
+CSRF rejected          : 0
+Data integrity alerts  : 0
+
+--- Top usernames targeted by failed logins ---
+     29 detail=username=alice'
+     27 detail=username=alice
+     16 detail=username=alice'))
+     16 detail=username=alice')
+     16 detail=username=alice")
+
+--- Source IPs of failures ---
+    484 ip=127.0.0.1
+
+--- Access-denied entries (who tried what) ---

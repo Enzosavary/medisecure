@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My appointments</h1>
+<div class="grid2">
+<section class="card">
+  <h2>Upcoming &amp; past</h2>
+  {% if appts %}
+  <table>
+    <tr><th>#</th><th>Date</th><th>Doctor</th><th>Reason</th><th>Status</th><th></th></tr>
+    {% for a in appts %}
+    <tr>
+      <td>{{ a.id }}</td><td>{{ a.start_time }}</td><td>{{ a.doctor_name }}</td>
+      <td>{{ a.reason }}</td>
+      <td><span class="status s-{{ a.status }}">{{ a.status }}</span></td>
+      <td>{% if a.status in ('requested','confirmed') %}
+        <form method="post" action="{{ url_for('patient.cancel', appt_id=a.id) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="small danger">Cancel</button>
+        </form>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No appointments yet.</p>{% endif %}
+</section>
+<section class="card">
+  <h2>Book an appointment</h2>
+  <form method="post" action="{{ url_for('patient.book') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Doctor
+      <select name="doctor_id" required>
+        {% for d in doctors %}<option value="{{ d.id }}">{{ d.full_name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Date &amp; time <input type="datetime-local" name="start_time" required></label>
+    <label>Reason <textarea name="reason" maxlength="300" required></textarea></label>
+    <button class="primary">Request appointment</button>
+  </form>
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow">
+  <h1>My profile</h1>
+  <dl class="kv">
+    <dt>Username</dt><dd>{{ g.user.username }}</dd>
+    <dt>Name</dt><dd>{{ g.user.full_name }}</dd>
+    <dt>Role</dt><dd>{{ g.user.role }}</dd>
+  </dl>
+  <h2>Change password</h2>
+  {% for e in errors %}<div class="flash error">{{ e }}</div>{% endfor %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Current password <input type="password" name="current_password" required></label>
+    <label>New password <input type="password" name="new_password" required minlength="12"></label>
+    <label>Confirm new password <input type="password" name="confirm_password" required></label>
+    <p class="muted small">At least 12 characters, 3 of: lowercase, uppercase, digits, symbols. Not a common password, not containing your username.</p>
+    <button class="primary">Change password</button>
+  </form>
+</section>
+{% endblock %}

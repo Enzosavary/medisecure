@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow center">
+  <p class="errcode">{{ code }}</p>
+  <h1>{% if code == 403 %}Access denied{% elif code == 404 %}Not found{% else %}Request rejected{% endif %}</h1>
+  <p>{{ message }}</p>
+  {% if code == 403 %}<p class="muted small">This attempt has been recorded in the security audit log.</p>{% endif %}
+  <p><a href="{{ url_for('auth.index') }}">Back to home</a></p>
+</section>
+{% endblock %}

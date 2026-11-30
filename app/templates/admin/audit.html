@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Security audit log</h1>
+{% if ok %}
+<div class="integrity ok">&#10003; HMAC chain verified: {{ count }} entries, no modification or deletion detected.</div>
+{% else %}
+<div class="integrity bad">&#10007; INTEGRITY FAILURE: the log chain is broken at entry #{{ broken_id }}. An entry has been modified or deleted.</div>
+{% endif %}
+<section class="card">
+<table class="log">
+  <tr><th>#</th><th>Time (UTC)</th><th>User</th><th>Role</th><th>IP</th><th>Event</th><th>Outcome</th><th>Detail</th></tr>
+  {% for r in rows %}
+  <tr class="o-{{ r.outcome }}{% if broken_id and r.id == broken_id %} broken{% endif %}">
+    <td>{{ r.id }}</td><td>{{ r.ts }}</td><td>{{ r.username or '-' }}</td><td>{{ r.role or '-' }}</td>
+    <td>{{ r.ip or '-' }}</td><td>{{ r.event }}</td><td>{{ r.outcome }}</td><td>{{ r.detail }}</td>
+  </tr>
+  {% endfor %}
+</table>
+</section>
+{% endblock %}

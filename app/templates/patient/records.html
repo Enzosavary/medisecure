@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My medical records</h1>
+<p class="muted small">Stored encrypted (AES-256-GCM). Only you and your treating doctors can read them.</p>
+{% for r in records %}
+<article class="card record">
+  <header><strong>{{ r.diagnosis }}</strong><span class="muted small">{{ r.created_at }} · {{ r.doctor_name }}</span></header>
+  <p class="pre">{{ r.notes }}</p>
+</article>
+{% else %}
+<p class="muted">No records.</p>
+{% endfor %}
+{% endblock %}

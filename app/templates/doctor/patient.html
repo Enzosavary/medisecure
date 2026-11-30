@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Patient file — {{ patient.full_name }}</h1>
+<p class="muted small">Access granted because you have a care relationship with this patient. This access is logged.</p>
+<div class="grid2">
+<section>
+  <h2>Consultation records</h2>
+  {% for r in records %}
+  <article class="card record">
+    <header><strong>{{ r.diagnosis }}</strong><span class="muted small">{{ r.created_at }} · {{ r.doctor_name }}</span></header>
+    <p class="pre">{{ r.notes }}</p>
+  </article>
+  {% else %}<p class="muted">No records yet.</p>{% endfor %}
+</section>
+<section class="card">
+  <h2>New consultation record</h2>
+  <form method="post" action="{{ url_for('doctor.add_record', patient_id=patient.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Appointment
+      <select name="appointment_id">
+        {% for a in appts %}<option value="{{ a.id }}">#{{ a.id }} · {{ a.start_time }} · {{ a.status }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Diagnosis <input name="diagnosis" maxlength="200" required></label>
+    <label>Notes <textarea name="notes" maxlength="4000" rows="6"></textarea></label>
+    <button class="primary">Save (encrypted)</button>
+  </form>
+</section>
+</div>
+{% endblock %}

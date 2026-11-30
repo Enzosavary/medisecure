@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My consultations</h1>
+<section class="card">
+  {% if appts %}
+  <table>
+    <tr><th>#</th><th>Date</th><th>Patient</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+    {% for a in appts %}
+    <tr>
+      <td>{{ a.id }}</td><td>{{ a.start_time }}</td>
+      <td>{% if a.status != 'cancelled' %}<a href="{{ url_for('doctor.patient_file', patient_id=a.patient_id) }}">{{ a.patient_name }}</a>{% else %}{{ a.patient_name }}{% endif %}</td>
+      <td>{{ a.reason }}</td>
+      <td><span class="status s-{{ a.status }}">{{ a.status }}</span></td>
+      <td>
+        {% set nexts = {'requested': ['confirmed','cancelled'], 'confirmed': ['completed','cancelled']}.get(a.status, []) %}
+        {% for n in nexts %}
+        <form method="post" action="{{ url_for('doctor.set_status', appt_id=a.id) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="status" value="{{ n }}">
+          <button class="small {{ 'danger' if n == 'cancelled' else '' }}">{{ n|capitalize }}</button>
+        </form>
+        {% endfor %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No appointments assigned to you.</p>{% endif %}
+</section>
+{% endblock %}

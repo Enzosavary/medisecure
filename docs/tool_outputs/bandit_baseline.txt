@@ -1,0 +1,66 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.18
+Run started:2026-11-09 12:35:48.182751+00:00
+
+Test results:
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: insecure_baseline/app_insecure.py:83:14
+82	    # [V2] SQL built by string concatenation -> SQL injection
+83	    query = f"SELECT * FROM users WHERE username = '{u}' AND password = '{p}'"
+84	    try:
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: insecure_baseline/app_insecure.py:90:32
+89	        # [V8] no lockout, no rate limit; [V12] message reveals whether the user exists
+90	        exists = db().execute(f"SELECT 1 FROM users WHERE username='{u}'").fetchone()
+91	        return page("<p>Wrong password</p>" if exists else "<p>Unknown user</p>"), 401
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: insecure_baseline/app_insecure.py:112:26
+111	        return redirect("/login")
+112	    rows = db().execute(f"SELECT * FROM appointments WHERE patient_id={uid}").fetchall()
+113	    recs = db().execute(f"SELECT * FROM records WHERE patient_id={uid}").fetchall()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: insecure_baseline/app_insecure.py:113:26
+112	    rows = db().execute(f"SELECT * FROM appointments WHERE patient_id={uid}").fetchall()
+113	    recs = db().execute(f"SELECT * FROM records WHERE patient_id={uid}").fetchall()
+114	    body = "<h2>My appointments</h2>" + "".join(
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 137
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 4
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 1
+		Medium: 3
+		High: 0
+Files skipped (0):

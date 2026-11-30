@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>User accounts</h1>
+<p class="muted small">Administrators manage accounts but have <strong>no access to medical data</strong> (least privilege).</p>
+<div class="grid2 wide-left">
+<section class="card">
+  <table>
+    <tr><th>#</th><th>Username</th><th>Name</th><th>Role</th><th>State</th><th>Actions</th></tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.full_name }}</td>
+      <td><span class="badge role-{{ u.role }}">{{ u.role }}</span></td>
+      <td>{% if not u.is_active %}<span class="status s-cancelled">disabled</span>
+          {% elif u.locked_until > now_ts %}<span class="status s-requested">locked</span>
+          {% else %}<span class="status s-confirmed">active</span>{% endif %}</td>
+      <td>
+        {% if u.id != g.user.id %}
+        <form method="post" action="{{ url_for('admin.toggle_active', user_id=u.id) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="small {{ 'danger' if u.is_active else '' }}">{{ 'Disable' if u.is_active else 'Enable' }}</button>
+        </form>{% endif %}
+        <form method="post" action="{{ url_for('admin.unlock', user_id=u.id) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="small">Unlock</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+<section class="card">
+  <h2>Create account</h2>
+  <form method="post" action="{{ url_for('admin.create_user') }}" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username <input name="username" required maxlength="32"></label>
+    <label>Full name <input name="full_name" required maxlength="80"></label>
+    <label>Role <select name="role">{% for r in roles %}<option>{{ r }}</option>{% endfor %}</select></label>
+    <label>Initial password <input name="password" type="password" required minlength="12"></label>
+    <button class="primary">Create</button>
+  </form>
+</section>
+</div>
+{% endblock %}

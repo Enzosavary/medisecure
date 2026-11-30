@@ -1,0 +1,10 @@
+tests/test_baseline_attacks.py::test_TC01_passwords_in_plaintext PASSED
+tests/test_baseline_attacks.py::test_TC02_unlimited_bruteforce PASSED
+tests/test_baseline_attacks.py::test_TC03_sql_injection_login_bypass PASSED
+tests/test_baseline_attacks.py::test_TC04_idor_read_other_patients_record PASSED
+tests/test_baseline_attacks.py::test_TC05_patient_reaches_admin_page PASSED
+tests/test_baseline_attacks.py::test_TC08_privilege_escalation_by_editing_cookie PASSED
+tests/test_baseline_attacks.py::test_TC09_stored_xss PASSED
+tests/test_baseline_attacks.py::test_TC10_no_csrf_protection PASSED
+tests/test_baseline_attacks.py::test_TC11_medical_data_in_plaintext PASSED
+============================== 9 passed in 0.24s ===============================

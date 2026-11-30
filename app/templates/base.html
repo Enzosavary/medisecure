@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MediSecure{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('auth.index') }}"><span class="logo">+</span> MediSecure</a>
+  {% if g.user %}
+  <nav>
+    {% if can('appointment:read_own') %}<a href="{{ url_for('patient.dashboard') }}">My appointments</a>{% endif %}
+    {% if can('record:read_own') %}<a href="{{ url_for('patient.records') }}">My medical records</a>{% endif %}
+    {% if can('appointment:read_assigned') %}<a href="{{ url_for('doctor.dashboard') }}">My patients</a>{% endif %}
+    {% if can('user:list') %}<a href="{{ url_for('admin.users') }}">Users</a>{% endif %}
+    {% if can('audit:read') %}<a href="{{ url_for('admin.audit_log') }}">Audit log</a>{% endif %}
+    <a href="{{ url_for('auth.profile') }}">Profile</a>
+  </nav>
+  <div class="who">
+    <span class="badge role-{{ g.user.role }}">{{ g.user.role }}</span> {{ g.user.full_name }}
+    <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="link">Log out</button>
+    </form>
+  </div>
+  {% endif %}
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>MediSecure &middot; academic prototype &middot; DVA cybersecurity mini-project</footer>
+</body>
+</html>

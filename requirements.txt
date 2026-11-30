@@ -1,0 +1,4 @@
+Flask>=3.0,<4
+argon2-cffi>=23.1
+cryptography>=42
+pytest>=8

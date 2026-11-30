@@ -1,0 +1,9 @@
+instance/
+logs/
+certs/
+.venv/
+__pycache__/
+*.pyc
+insecure_baseline/insecure.db
+triage_report.txt
+.pytest_cache/
